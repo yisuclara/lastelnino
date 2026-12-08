@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="무역풍 세기에 따라 바뀌는 적도 태평양 단면과 Niño 3.4 지표 판정으로 엘니뇨·라니냐를 탐구하는 교육용 시뮬레이션">
+<meta name="theme-color" content="#0e6b63">
+<meta property="og:title" content="엘니뇨-라니냐 시뮬레이션"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e6b63'/%3E%3Cpath d='M5 13q5-5 11 0t11 0M5 20q5-5 11 0t11 0' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>엘니뇨-라니냐 시뮬레이션</title>
+<style>
+@font-face{font-family:'S-Core Dream';font-weight:400;font-display:swap;src:local('S-Core Dream 4 Regular'),local('S-CoreDream-4Regular'),url('fonts/S-CoreDream-4Regular.woff') format('woff'),url('fonts/S-CoreDream-4Regular.otf') format('opentype')}
+@font-face{font-family:'S-Core Dream';font-weight:700;font-display:swap;src:local('S-Core Dream 6 Bold'),local('S-CoreDream-6Bold'),url('fonts/S-CoreDream-6Bold.woff') format('woff'),url('fonts/S-CoreDream-6Bold.otf') format('opentype')}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'S-Core Dream','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+:root{--teal:#0e6b63;--line:#dbe2e8}
+body{background:#eef2f5;color:#101828;font-size:14px}
+.top{height:46px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:.82rem}
+.chip{border:1px solid var(--line);border-radius:8px;padding:7px 12px;background:#fff;margin-right:8px;font-size:.8rem}
+.go{background:var(--teal);color:#fff;border-radius:8px;padding:8px 14px;font-weight:700;font-size:.8rem}
+.head{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;flex-wrap:wrap;gap:8px}
+.ttl{display:flex;gap:12px;align-items:center}.ico{width:38px;height:38px;border-radius:9px;background:var(--teal);display:grid;place-items:center;color:#fff;font-size:1.2rem}
+.ttl h1{font-size:1.45rem;font-weight:700;line-height:1.1}.ttl p{font-size:.72rem;color:#5b6b7a}
+.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px}
+.tabs button{border:0;background:none;border-radius:8px;padding:9px 16px;font-size:.84rem;color:#334155;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tabs button.on{background:var(--teal);color:#fff;font-weight:700}
+.tabs i{font-style:normal;width:20px;height:20px;border:1px solid currentColor;border-radius:50%;font-size:.68rem;display:grid;place-items:center}
+.main{display:grid;grid-template-columns:1fr 270px;gap:14px;padding:0 14px 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.cwrap{position:relative}.cwrap canvas{width:100%;display:block}
+.pill{position:absolute;top:10px;border-radius:16px;padding:6px 12px;font-size:.78rem;color:#fff;font-weight:700}
+#pS{left:20px}#pT{right:10px;background:#f2c230;color:#3d2c00;display:none}
+.sl{margin-top:6px}.sl .r{display:flex;justify-content:space-between;font-weight:700;font-size:.92rem;margin:0 8px 6px 0}
+.sl .r span:last-child{font-weight:400;font-size:.8rem}
+.row{display:flex;gap:14px;align-items:flex-start}.row>div:first-child{flex:1}
+input[type=range]{-webkit-appearance:none;width:100%;height:8px;border-radius:5px;outline:0;background:linear-gradient(90deg,#d8553b,#f4d9d2 45%,#e2ebf6 55%,#2a62b4)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #222;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #222}
+.tk{display:flex;justify-content:space-between;font-size:.74rem;color:#5b6b7a;margin-top:6px}
+.pb{display:flex;gap:8px;padding-top:4px}.pb button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 14px;font-size:.8rem;cursor:pointer}
+.pb b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+details.adv{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#f6f8fa;padding:10px 14px;font-size:.84rem}
+details.adv small{background:#e6ecf1;border-radius:10px;padding:2px 8px;margin-left:6px;font-size:.7rem;color:#475569}
+.lg{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);flex-wrap:wrap;gap:10px;font-size:.74rem;color:#334155}
+.cb{width:215px;height:10px;border-radius:2px}.cbt{display:flex;justify-content:space-between;font-size:.62rem;color:#5b6b7a;margin:3px 6px 0 6px}
+.ky{display:flex;gap:16px;align-items:center}.ky span{display:flex;gap:6px;align-items:center}
+.tg{display:flex;gap:8px}.tg label{border:1px solid var(--line);border-radius:18px;padding:7px 12px;cursor:pointer;font-size:.78rem;display:flex;gap:6px;align-items:center}
+.tg label.on{background:#d9eeea;border-color:#7ab8ae;color:#0b5a52}
+.side .h{display:grid;grid-template-columns:70px 1fr 1fr;gap:6px;font-size:.78rem;font-weight:700;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.side .h small{display:block;font-size:.6rem;color:#667;font-weight:400}
+.sr{display:grid;grid-template-columns:70px 1fr 1fr;gap:6px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sr>span{font-size:.7rem;color:#334155}.n{font-family:'D2Coding',Consolas,monospace;font-weight:700;font-size:1.4rem}.n small{font-size:.65rem;font-weight:400;color:#667}
+.bar{height:4px;background:#e8edf2;border-radius:3px;margin:4px 0}.bar i{display:block;height:100%;border-radius:3px}
+.d{font-family:Consolas,monospace;font-size:.62rem}
+.sq{display:flex;gap:3px;grid-column:3}.sq i{flex:1;height:10px;border-radius:2px;background:#e2e8ee}.sq i.f{background:#1a7fa6}
+.dt{padding-top:12px;font-size:.78rem}.dt summary{cursor:pointer;color:#334155}.dt p{margin-top:8px;color:#475569;line-height:1.6}
+.sc{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#2a62b4,#e5edf6 35%,#f4e0da 65%,#d8553b);margin:8px 0 2px}.sc i{position:absolute;top:-3px;width:4px;height:16px;background:#111;border-radius:2px}
+.stub{padding:50px;text-align:center;color:#5b6b7a}
+.jg{grid-template-columns:1fr 1fr}.jg h3{font-size:1.05rem;margin-bottom:10px}.jg input[type=range]{background:#e2e8f0}
+.fg{margin-bottom:14px}.fg label{display:flex;justify-content:space-between;font-weight:700;font-size:.86rem;margin-bottom:6px}.fg small{display:block;color:#5b6b7a;font-size:.74rem;margin-top:4px}
+.bb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.bb button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 12px;font-size:.78rem;cursor:pointer}
+.res{border:3px solid #94a3b8;border-radius:10px;padding:14px;text-align:center;margin-bottom:16px}.res h2{font-size:1.4rem}.res div{font-size:.78rem;color:#5b6b7a;margin-top:4px}
+.dv{position:relative;height:12px;background:#e2e8f0;border-radius:6px;margin:3px 0 10px}.dv i{position:absolute;top:0;height:100%;border-radius:6px}.dv:after{content:"";position:absolute;left:50%;top:-2px;width:2px;height:16px;background:#475569}
+.note{margin-top:12px;padding:12px 14px;background:#f0f9ff;border-left:4px solid #0284c7;border-radius:6px;font-size:.84rem;line-height:1.55}.note small{display:block;color:#5b6b7a;margin-top:4px}
+@media(max-width:900px){.main,.jg{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><span>⌂ 엘니뇨·라니냐 탐구실</span></div>
+<div class="head"><div class="ttl"><div class="ico">≋</div><div><h1>엘니뇨-라니냐 시뮬레이션</h1><p>엘니뇨·라니냐 탐구실 · 대기와 해양의 상호 작용</p></div></div>
+<div class="tabs"><button class="on" onclick="tab(1,this)"><i>1</i>무역풍 실험</button><button onclick="tab(2,this)"><i>2</i>상태 판정</button></div></div>
+
+<div id="t1" class="main">
+<div class="card">
+<div class="cwrap"><canvas id="cv"></canvas><span class="pill" id="pS"></span><span class="pill" id="pT"></span></div>
+<div class="sl"><div class="row"><div>
+<div class="r"><span>무역풍 세기</span><span id="wl">평상시</span></div>
+<input type="range" id="sw" min="60" max="140" value="100" step="1" oninput="setW(+this.value)">
+<div class="tk"><span>약함</span><span>평상시</span><span>강함</span></div></div>
+<div class="pb"><button onclick="setW(100)"><b style="background:#555"></b>평상시</button><button onclick="setW(60)"><b style="background:#d8553b"></b>엘니뇨</button><button onclick="setW(139)"><b style="background:#2a62b4"></b>라니냐</button></div></div></div>
+<details class="adv"><summary><b>실제 관측 바람으로 실험하기</b><small>고급 탐구</small></summary><p style="margin-top:8px;color:#5b6b7a;line-height:1.6">관측 바람(NCEP/NCAR 등) 자료가 필요한 기능이라 이 버전에서는 제공하지 않습니다.</p></details>
+<div class="lg"><div><div style="display:flex;gap:10px;align-items:center">수온<div><div class="cb" id="cb"></div><div class="cbt"><span>8</span><span>12</span><span>16</span><span>20</span><span>24</span><span>28</span></div></div></div></div>
+<div class="ky"><span><svg width="26" height="4"><rect width="26" height="3" fill="#0b1b33"/></svg>20 °C 등온선</span><span><svg width="26" height="4"><path d="M0 2h6M10 2h6M20 2h6" stroke="#0b1b33" stroke-width="2"/></svg>평상시 20 °C</span><span><svg width="26" height="6"><rect width="26" height="5" fill="#cfd8e3"/></svg>수온 약층</span><span>🠐 표층 해수</span><span style="color:#1a7fa6">↑ 용승</span></div>
+<div class="tg"><label id="l0"><input type="checkbox" id="o0" hidden>▢ 모든 등온선</label><label id="l1" class="on"><input type="checkbox" id="o1" hidden checked>▣ 평상시 선</label><label id="l2" class="on"><input type="checkbox" id="o2" hidden checked>▣ 움직임</label></div></div>
+</div>
+<div class="card side"><div class="h"><span></span><span>서태평양<small>150°E</small></span><span>동태평양<small>90°W</small></span></div>
+<div class="sr"><span>표층 수온</span><div><div class="n" id="sw1"></div><div class="bar"><i id="bw" style="background:#c8101e;width:100%"></i></div><div class="d" id="dw"></div></div><div><div class="n" id="se1"></div><div class="bar"><i id="be"></i></div><div class="d" id="de"></div></div></div>
+<div class="sr"><span>20 °C<br>등온선 깊이</span><div><div class="n" id="dw1"></div><div class="bar"><i id="bdw" style="background:#0f766e"></i></div><div class="d" id="ddw"></div></div><div><div class="n" id="de1"></div><div class="bar"><i id="bde" style="background:#0f766e"></i></div><div class="d" id="dde"></div></div></div>
+<div class="sr"><span>용승 강도</span><span style="font-size:.9rem">–</span><div class="sq" id="sq"></div></div>
+<details class="dt"><summary>상세 정보</summary><p id="dtl"></p><div class="sc"><i id="mk"></i></div><div class="tk" style="font-size:.62rem"><span>−2</span><span>−0.5</span><span>+0.5</span><span>+3</span></div></details></div>
+</div>
+<div id="t2" class="main jg" style="display:none">
+<div class="card"><h3>관측 입력</h3>
+<div class="bb"><button onclick="pre2(2.5,-1.8,1.5,3,1)">A. 2026 사례 (Niño3.4만 CPC 보고, 나머지 예시)</button><button onclick="pre2(.1,.1,0,2,0)">B. 중립</button><button onclick="pre2(-1.6,1.5,-1.2,1,-1)">C. 라니냐</button></div>
+<div class="fg"><label><span>Niño 3.4 해수면 온도 편차 (°C)</span><span id="v0"></span></label><input type="range" id="i0" min="-2.5" max="4" step=".1" value="2.5" oninput="calc2()"></div>
+<div class="fg"><label><span>표준화 SOI (σ)</span><span id="v1"></span></label><input type="range" id="i1" min="-4" max="4" step=".1" value="-1.8" oninput="calc2()"><small>공표되는 월별 SOI(호주기상청)를 10으로 나눈 값. 음수일수록 엘니뇨 쪽.</small></div>
+<div class="fg"><label><span>상층(0–300m) 열용량 편차 (°C)</span><span id="v2"></span></label><input type="range" id="i2" min="-3" max="3" step=".1" value="1.5" oninput="calc2()"></div>
+<div class="fg"><label><span>최근 3개월 서풍 폭발 횟수</span><span id="v3"></span></label><input type="range" id="i3" min="0" max="6" step="1" value="3" oninput="calc2()"></div>
+<div class="fg"><label><span>PDO 지수</span><span id="v4"></span></label><input type="range" id="i4" min="-2" max="2" step=".1" value="1" oninput="calc2()"><small>통제변수가 아니라 배경 편향으로 더합니다. PDO는 ENSO의 영향도 받아 독립 변수가 아니에요.</small></div>
+</div>
+<div class="card"><h3>① 현재 상태 진단 (Niño 3.4 기준)</h3><div class="res" id="rb"><h2 id="rs"></h2><div id="rc"></div></div>
+<h3>② 발달 전망 (선행 지표, 경험적·미보정)</h3><div style="font-size:.78rem;color:#5b6b7a;margin-bottom:8px">막대는 부호가 있어요. 오른쪽은 엘니뇨 쪽, 왼쪽은 라니냐 쪽 기여입니다.</div>
+<div id="bars"></div><div class="note" id="out"></div><div class="note" id="imp" style="border-color:#ca8a04;background:#fefce8"></div></div></div>
+
+<script>
+const $=i=>document.getElementById(i),cl=(v,a,b)=>Math.min(b,Math.max(a,v)),sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+const OX=44,PW=1000,Y0=98,K=.752,CH=Y0+300*K+30;
+const cv=$('cv'),ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);cv.width=(PW+OX+8)*dpr;cv.height=CH*dpr;cv.style.aspectRatio=(PW+OX+8)+'/'+CH;
+const ST=[[8,27,42,107],[12,36,110,184],[16,40,170,200],[20,150,220,180],[22,250,235,140],[24,253,200,80],[26,246,120,50],[28,196,18,26]];
+function col(t){if(t<=8)return ST[0].slice(1);for(let i=0;i<7;i++){const a=ST[i],b=ST[i+1];if(t<=b[0]){const r=(t-a[0])/(b[0]-a[0]);return[1,2,3].map(k=>a[k]+(b[k]-a[k])*r)}}return ST[7].slice(1)}
+$('cb').style.background='linear-gradient(90deg,'+[8,12,16,20,24,28].map(t=>`rgb(${col(t).map(Math.round)})`).join(',')+')';
+const lerp=(w,a,b,c)=>w<100?b+(a-b)*(100-w)/40:b+(c-b)*(w-100)/39;
+const V=w=>({Sw:lerp(w,29.6,29.7,29.9),Se:lerp(w,27.5,25,24),Dw:lerp(w,150,176,196),De:lerp(w,85,36,23),up:cl(1+(w-60)/80*4,1,5)});
+function Pm(x,v){const s=v.Sw+(v.Se-v.Sw)*sm((x-.3)/.62),d=v.Dw+(v.De-v.Dw)*sm((x-.25)/.55),wd=Math.max(16,.35*d),f=cl(9/(s-11),.02,.98);return{s,d,wd,dc:d-wd*Math.atanh(1-2*f)}}
+const tzf=(p,z)=>11+(p.s-11)*.5*(1-Math.tanh((z-p.dc)/p.wd));
+const iso=(p,T)=>{const f=(T-11)/(p.s-11);return f>.01&&f<.99?p.dc+p.wd*Math.atanh(1-2*f):null};
+let wt=100,we=100,tm=0,T0=0,t=0;const yz=z=>Y0+z*K;
+const fc=document.createElement('canvas');fc.width=300;fc.height=98;const fg=fc.getContext('2d'),img=fg.createImageData(300,98);
+function field(v){for(let i=0;i<300;i++){const p=Pm(i/299,v);for(let j=0;j<98;j++){const c=col(tzf(p,j/97*300)),k=(j*300+i)*4;img.data[k]=c[0];img.data[k+1]=c[1];img.data[k+2]=c[2];img.data[k+3]=255}}fg.putImageData(img,0,0)}
+const rnd=[];for(let i=0;i<45;i++)rnd.push([Math.random()*PW,8+Math.random()*80,14+Math.random()*30]);
+function blk(g,x,y,len,th,a=.92){const h=th*1.1;g.beginPath();g.moveTo(x,y);g.lineTo(x+h,y-th);g.lineTo(x+h,y-th/2.5);g.lineTo(x+len,y-th/2.5);g.lineTo(x+len,y+th/2.5);g.lineTo(x+h,y+th/2.5);g.lineTo(x+h,y+th);g.closePath();g.fillStyle=`rgba(255,255,255,${a})`;g.fill();g.strokeStyle='#7b8794';g.lineWidth=1;g.stroke()}
+const F='"S-Core Dream","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+function tx(g,s,x,y,sz=12,c='#fff',al='center'){g.font=sz+'px '+F;g.textAlign=al;g.lineWidth=3;g.strokeStyle='rgba(15,30,50,.45)';g.lineJoin='round';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)}
+function draw(){const g=ctx,v=V(we),mv=$('o2').checked,vn=V(100);g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,PW+OX+8,CH);g.save();g.translate(OX,0);
+ const sk=g.createLinearGradient(0,0,0,Y0);sk.addColorStop(0,'#9cc7e6');sk.addColorStop(1,'#eaf4fa');g.fillStyle=sk;g.fillRect(0,0,PW,Y0);
+ g.strokeStyle='rgba(120,140,160,.55)';g.lineWidth=1.2;rnd.forEach(r=>{const x=((r[0]-(mv?t*18*(we/100):0))%PW+PW)%PW;g.beginPath();g.moveTo(x,r[1]);g.lineTo(Math.min(PW,x+r[2]),r[1]);g.stroke()});
+ g.imageSmoothingEnabled=true;g.drawImage(fc,0,Y0,PW,300*K);
+ const ln=(f,st,w,d)=>{g.strokeStyle=st;g.lineWidth=w;g.setLineDash(d||[]);g.beginPath();for(let i=0;i<=PW;i+=8){const y=f(i/PW);if(y==null)continue;i?g.lineTo(i,y):g.moveTo(i,y)}g.stroke();g.setLineDash([])};
+ if($('o0').checked)[12,16,24,28].forEach(T=>ln(x=>{const z=iso(Pm(x,v),T);return z==null?null:yz(z)},'rgba(255,255,255,.55)',1));
+ ln(x=>{const p=Pm(x,v);return yz(.34*p.d)},'rgba(255,255,255,.7)',1.2);ln(x=>yz(Pm(x,v).d+.45*Pm(x,v).wd),'rgba(210,235,245,.7)',1.2,[2,3]);
+ if($('o1').checked)ln(x=>yz(Pm(x,vn).d),'#0b1b33',1.3,[6,4]);
+ ln(x=>yz(Pm(x,v).d),'#0b1b33',3.2);
+ g.strokeStyle='#222';g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(0,Y0-1);g.lineTo(PW,Y0+4);g.stroke();g.setLineDash([]);
+ g.fillStyle='#5a4a40';g.beginPath();g.moveTo(0,Y0-3);g.lineTo(61,Y0-3);g.lineTo(22,300*K+Y0);g.lineTo(0,300*K+Y0);g.fill();
+ g.fillStyle='#6a8f4a';g.beginPath();g.moveTo(0,Y0-3);g.quadraticCurveTo(25,60,61,Y0-3);g.fill();
+ g.fillStyle='#5a4a40';g.beginPath();g.moveTo(926,Y0+6);g.lineTo(PW,Y0+6);g.lineTo(PW,300*K+Y0);g.lineTo(972,300*K+Y0);g.fill();
+ g.fillStyle='#c9a27a';g.beginPath();g.moveTo(920,Y0+6);g.lineTo(950,72);g.lineTo(962,82);g.lineTo(978,58);g.lineTo(990,74);g.lineTo(PW,66);g.lineTo(PW,Y0+6);g.fill();
+ const dr=mv?Math.sin(t*1.2)*6:0,k=we/100;
+ [[148,47,66,22],[532,47,127,24],[322,66,132,24],[772,66,64,20]].forEach(a=>blk(g,a[0]+dr,a[1],a[2]*k,a[3]));
+ tx(g,'무역풍',536,30,13,'#fff');
+ const len=363+195*(we-60)/79*1,tl=804;blk(g,tl-len,107,len,8,.8);
+ if(v.up>.5){const n=v.up,ty=Y0+6,by=ty+48+8*(5-n)/4;g.fillStyle='rgba(255,255,255,.92)';g.strokeStyle='#7b8794';g.beginPath();g.moveTo(855,ty);g.lineTo(865,ty+14);g.lineTo(859,ty+14);g.lineTo(859,by);g.lineTo(851,by);g.lineTo(851,ty+14);g.lineTo(845,ty+14);g.closePath();g.fill();g.stroke()}
+ [[175,74,'서'],[868,92,'동']].forEach(p=>{g.fillStyle='#1f2937';g.beginPath();g.arc(p[0],p[1],10,0,7);g.fill();g.beginPath();g.moveTo(p[0]-5,p[1]+8);g.lineTo(p[0],p[1]+15);g.lineTo(p[0]+5,p[1]+8);g.fill();g.fillStyle='#fff';g.font='11px '+F;g.textAlign='center';g.fillText(p[2],p[0],p[1]+4)});
+ tx(g,'인도네시아',56,64,11,'#0f2a4a','left');g.textAlign='right';tx(g,'남아메리카',PW+4,78,11,'#0f2a4a','right');
+ const pw=Pm(.23,v);tx(g,'혼합층',233,yz(.17*pw.d)+4,12);tx(g,'표층 해수',520,Y0+24,12);tx(g,'용승',837,Y0+36,12);
+ tx(g,'수온 약층',371,yz(Pm(.37,v).d)-14,12);tx(g,'차가운 심층',371,yz(272),12);
+ const p6=Pm(.613,v),cy=yz(p6.d);g.fillStyle='#0b1b33';g.beginPath();g.roundRect(582,cy-9,62,18,9);g.fill();g.fillStyle='#fff';g.font='11px '+F;g.textAlign='center';g.fillText('20 °C',613,cy+4);
+ tx(g,'해수면 높이 차는 과장해서 그림',812,yz(300)-6,10,'#fff');
+ g.fillStyle='#334155';g.font='11px '+F;g.textAlign='right';[0,100,200,300].forEach(d=>{g.fillText(d,-8,yz(d)+4);g.fillRect(-4,yz(d),4,1)});
+ g.save();g.translate(-34,yz(150));g.rotate(-Math.PI/2);g.textAlign='center';g.fillStyle='#667';g.fillText('수심 (m)',0,0);g.restore();
+ g.textAlign='center';[[140,'140°E'],[180,'180°'],[220,'140°W'],[260,'100°W']].forEach(a=>g.fillText(a[1],117+5.78*(a[0]-140),yz(300)+18));
+ g.restore()}
+function panel(){const v=V(we),b=V(100),f=(x,d=1)=>x.toFixed(d);
+ const an=(d,u)=>Math.abs(d)<.05?'':(d>0?`<span style="color:#d8332b">▲ ${f(Math.abs(d))} °C</span>`:`<span style="color:#2a62b4">▼ ${f(Math.abs(d))} °C</span>`);
+ $('sw1').innerHTML=f(v.Sw)+'<small>°C</small>';$('se1').innerHTML=f(v.Se)+'<small>°C</small>';
+ $('dw').innerHTML=an(v.Sw-b.Sw);$('de').innerHTML=an(v.Se-b.Se);
+ $('be').style.width=cl((v.Se-22)/7*100,8,100)+'%';$('be').style.background=v.Se>26?'#ea7a2a':'#f5d76e';
+ $('dw1').innerHTML=Math.round(v.Dw)+'<small>m</small>';$('de1').innerHTML=Math.round(v.De)+'<small>m</small>';
+ $('bdw').style.width=v.Dw/2.2+'%';$('bde').style.width=v.De/2.2+'%';
+ const dd=d=>Math.abs(d)<1?'':Math.round(Math.abs(d))+' m '+(d>0?'깊어짐':'얕아짐');$('ddw').textContent=dd(v.Dw-b.Dw);$('dde').textContent=dd(v.De-b.De);
+ $('sq').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=Math.round(v.up)?'f':''}"></i>`).join('');
+ const na=(v.Se-b.Se)*1.1,sl=(v.Dw-v.De)/3.6;
+ $('dtl').innerHTML=`혼합층 두께 서 ${Math.round(.34*v.Dw)}m / 동 ${Math.round(.3*v.De)}m<br>해수면 높이 차 서 − 동 ${Math.round(sl)}cm<br>모형 엘니뇨 감시 구역(5°S~5°N, 170°W~120°W) 수온 편차 ${na>=0?'+':''}${f(na)}°C`;
+ $('mk').style.left=cl((na+2)/5*100,0,98)+'%';
+ const s=$('pS');s.textContent=we<85?'엘니뇨 상태':we>115?'라니냐 상태':'평상시';s.style.background=we<85?'#d94b2b':we>115?'#1e5fa8':'#5b6770';
+ const p=$('pT');if(tm>0){p.style.display='block';p.textContent='바람이 바뀐 뒤 '+f(tm)+'개월'}}
+function setW(w){wt=w;tm=.001;$('sw').value=w;$('wl').textContent=w==100?'평상시':'평상시의 '+w+'%'}
+function tab(n,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('t1').style.display=n==1?'grid':'none';$('t2').style.display=n==1?'none':'grid';if(n==2)calc2()}
+['0','1','2'].forEach(i=>$('o'+i).onchange=()=>{$('l'+i).classList.toggle('on',$('o'+i).checked);$('l'+i).firstChild.nextSibling;});
+function loop(ts){const dt=Math.min(.05,(ts-T0)/1000||0);T0=ts;t+=dt;
+ if(Math.abs(wt-we)>.05){const d=dt*1.2;we+=(wt-we)*(1-Math.exp(-d/2.5));if(Math.abs(wt-we)>.3)tm+=d;field(V(we));panel()}
+ draw();requestAnimationFrame(loop)}
+function cls(T){const a=Math.abs(T),e=T>0;if(a<.5)return['평상시 (ENSO 중립)','#475569'];const k=a>=2?'매우 강한':a>=1.5?'강한':a>=1?'중간 세기의':'약한';return[k+(e?' 엘니뇨':' 라니냐')+(e&&a>=2?' (슈퍼 엘니뇨)':''),e?(a>=1.5?'#dc2626':'#ea580c'):'#0284c7']}
+function pre2(...v){v.forEach((x,i)=>$('i'+i).value=x);calc2()}
+function calc2(){const v=[0,1,2,3,4].map(i=>+$('i'+i).value),[n,so,oh,ww,pd]=v;
+ v.forEach((x,i)=>$('v'+i).textContent=(x>0&&i!=3?'+':'')+x.toFixed(i==3?0:1));
+ const[c,k]=cls(n);$('rs').textContent=c;$('rs').style.color=k;$('rb').style.borderColor=k;
+ let cp;if(n>=.5)cp=so<=-.5?'대기(SOI)도 엘니뇨와 결합되어 있음':'해양은 따뜻하지만 SOI 결합이 아직 약함';else if(n<=-.5)cp=so>=.5?'대기(SOI)도 라니냐와 결합되어 있음':'해양은 차갑지만 SOI 결합이 아직 약함';else cp=Math.abs(so)>1?'Niño 3.4는 중립이지만 SOI가 앞서 움직임 (주시)':'해양과 대기 모두 중립';
+ $('rc').textContent=cp+' · 공식 판정은 3개월 평균이 5회 연속 ±0.5°C 이상일 때 성립';
+ const f=[['상층 열용량(OHC)',oh*.8],['서풍 폭발 (평균 2회 대비)',(ww-2)*.2],['PDO 배경',pd*.25]],s=f.reduce((a,b)=>a+b[1],0);
+ $('bars').innerHTML=f.map(([l,x])=>{const w=Math.min(50,Math.abs(x)/1.6*50);return`<div style="font-size:.78rem;color:#475569">${l} <b>${x>=0?'+':''}${x.toFixed(2)}</b></div><div class="dv"><i style="${x>=0?'left:50%':'right:50%'};width:${w}%;background:${x>=0?'#dc2626':'#0284c7'}"></i></div>`}).join('');
+ let o=s>.6?'엘니뇨 쪽으로 발달하기 우호적인 조건':s<-.6?'라니냐 쪽으로 기울기 쉬운 조건':'뚜렷한 방향성 없음';
+ if(n>=.5&&oh<.3)o='엘니뇨는 진행 중이지만 열용량이 소진되어 쇠퇴(방전) 단계로 접어들 가능성이 큼';
+ if(n<=-.5&&oh>-.3)o='라니냐는 진행 중이지만 열용량이 회복되어 중립으로 돌아설 가능성이 큼';
+ $('out').innerHTML='<b>전망 점수 '+(s>=0?'+':'')+s.toFixed(2)+'</b> — '+o+'<small>가중치는 문헌 방향만 반영한 미보정 값이며, 과거 사례(1982/83, 1997/98, 2015/16 등)로 검증·보정하기 전의 휴리스틱입니다.</small>';
+ const a=Math.abs(n),box=(h,t,c)=>`<div style="flex:1;min-width:210px;background:#fff;border:1px solid ${c};border-radius:8px;padding:10px 12px"><b style="color:${c}">${h}</b><div style="margin-top:4px;color:#334155">${t}</div></div>`;
+ const base=a<.5?'ENSO 신호가 약해 중·고위도 대기 순환 변동의 몫이 상대적으로 커질 수 있습니다.':n>0?'엘니뇨 겨울에는 한반도 기온이 평년보다 높고 남부 지방 강수가 늘어나는 경향이 보고됩니다.':'라니냐 겨울에는 한반도에 한파와 건조한 날씨가 나타나기 쉬운 경향이 보고됩니다.';
+ const mix=a<.5?'지금은 ENSO가 중립이라 겨울 날씨에서 AO 같은 중·고위도 요인의 몫이 상대적으로 커질 수 있어요. AO가 음의 위상이면 추운 겨울, 양의 위상이면 비교적 온화한 겨울이 되기 쉬워요.':n>0?'<b>엘니뇨 + 양의 AO</b>: 두 요인이 모두 온난한 방향이라 온난 경향이 더 뚜렷해질 수 있어요. (강수 경향은 주로 엘니뇨 쪽 신호예요.)<br><b>엘니뇨 + 음의 AO</b>: 두 요인이 서로 반대 방향이라 따뜻한 경향이 약해지고 일시적으로 찬 공기가 유입될 수 있어요.':'<b>라니냐 + 음의 AO</b>: 두 요인이 모두 추운 방향이라 한파 경향이 더 뚜렷해질 수 있어요.<br><b>라니냐 + 양의 AO</b>: 두 요인이 서로 반대 방향이라 라니냐의 한파 경향이 약해질 수 있어요.';
+ $('imp').innerHTML=`<b style="font-size:.95rem">영향 해석 (경향)</b><div style="margin:6px 0 10px">${base}</div>
+ <b>보조 요인: 북극진동(AO)이란?</b><div style="margin:4px 0 8px">북극과 중위도 사이의 대기압 차이에 의해 나타나는 기후 변동 패턴이에요. 북위 20° 이상 지역 1000hPa 지위고도 편차의 첫 번째 모드(EOF)로 정의하고, 겨울철에 가장 뚜렷하게 나타나 유럽·북아메리카·아시아의 겨울 날씨에 영향을 줘요. 엘니뇨 발생을 판정하는 기준이 아니라, <b>엘니뇨가 발생한 뒤 겨울 기후가 어떻게 달라질 수 있는지</b>를 이해하는 데 쓰는 보조 요인이에요.</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">${box('AO 양(+)','북극에는 저기압성 편차, 중위도에는 고기압성 편차가 발달해요. 강한 서풍이 북극의 차가운 공기를 북극 안에 가두어 중위도는 비교적 온화한 겨울을 보내요.','#dc6b2a')}${box('AO 음(−)','북극의 기압이 높고 중위도에 저기압성 편차가 발달해요. 서풍이 약해지거나 변동성이 커지고, 북극의 찬 공기가 중위도로 유입되어 더 추운 겨울이 될 수 있어요.','#2a62b4')}</div>
+ <div style="margin-bottom:6px"><b>ENSO와 겹쳐 생각해 보기</b><br>${mix}</div>
+ <small>위 조합 설명은 두 요인의 효과를 겹쳐 본 탐구용 해석이며, 확정된 결론이 아니에요. 한반도 겨울 날씨는 AO 하나가 아니라 시베리아 고기압 등 여러 요인이 함께 좌우하고, 사례마다 다른 확률적 경향이에요.</small>
+ <small>"슈퍼 엘니뇨"는 공식 용어가 아니며 관행적으로 Niño 3.4 ≥ +2.0°C 수준을 가리킵니다.</small>`}
+calc2();
+field(V(100));panel();requestAnimationFrame(loop);
+</script></body></html>
